@@ -2,8 +2,7 @@ import React, { useState } from "react";
 
 function TaskItem({ task, onToggle, onDelete, onEdit }) {
   const [isEditing, setIsEditing] = useState(false);
-  const [editText, setEditText] = useState(task.text);
-
+  const [editText, setEditText] = useState("");
   const handleEdit = () => {
     setIsEditing(true);
     setEditText(task.text);
@@ -67,7 +66,9 @@ function TaskItem({ task, onToggle, onDelete, onEdit }) {
             autoFocus
           />
         ) : (
-          <span>{task.text}</span>
+          <span>
+            {task.text}, [{task.category}]
+          </span>
         )}
       </label>
 
